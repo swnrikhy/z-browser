@@ -92,7 +92,7 @@ fn default_true() -> bool {
     true
 }
 
-fn new_tab(url: &str, title: &str) -> Tab {
+fn make_tab(url: &str, title: &str) -> Tab {
     Tab {
         id: uuid::Uuid::new_v4().to_string(),
         url: url.to_string(),
@@ -102,7 +102,7 @@ fn new_tab(url: &str, title: &str) -> Tab {
 
 impl Default for Persist {
     fn default() -> Self {
-        let kerja_tab = new_tab("https://www.youtube.com", "YouTube");
+        let kerja_tab = make_tab("https://www.youtube.com", "YouTube");
         let kerja_active = kerja_tab.id.clone();
         Persist {
             workspaces: vec![
@@ -707,7 +707,7 @@ fn sync_page(app: &AppHandle) -> Result<(), String> {
 }
 
 fn create_tab(app: &AppHandle, url: Option<String>) -> Result<StateView, String> {
-    let tab = new_tab(url.as_deref().unwrap_or(""), "Tab baru");
+    let tab = make_tab(url.as_deref().unwrap_or(""), "Tab baru");
     {
         let state = app.state::<AppState>();
         let mut persist = state.persist.lock().unwrap();
@@ -821,7 +821,7 @@ fn open_url_tab(
             }
         }
     }
-    let mut tab = new_tab(&target, if title.trim().is_empty() { "Memuat…" } else { title.trim() });
+    let mut tab = make_tab(&target, if title.trim().is_empty() { "Memuat…" } else { title.trim() });
     tab.title = tab.title.chars().take(120).collect();
     {
         let state = app.state::<AppState>();
@@ -845,18 +845,20 @@ fn switch_tab(app: AppHandle, webview: tauri::Webview, id: String) -> Result<Sta
     {
         let state = app.state::<AppState>();
         let mut persist = state.persist.lock().unwrap();
-        let mut found = false;
+        // Assign active_workspace after the loop: writing through
+        // the MutexGuard inside the &mut iteration is E0502.
+        let mut found_workspace = None;
         for workspace in &mut persist.workspaces {
             if workspace.tabs.iter().any(|t| t.id == id) {
                 workspace.active_tab = Some(id.clone());
-                persist.active_workspace = workspace.id.clone();
-                found = true;
+                found_workspace = Some(workspace.id.clone());
                 break;
             }
         }
-        if !found {
+        let Some(found_workspace) = found_workspace else {
             return Err("Tab itu sudah tidak ada.".to_string());
-        }
+        };
+        persist.active_workspace = found_workspace;
         drop(persist);
         save_persist(&state)?;
     }
