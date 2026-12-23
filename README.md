@@ -49,3 +49,4 @@ Release DMG terbit sebagai prerelease build-<nomor>.
 Tab tidur: cuma tab aktif yang hidup.
 Ruang kerja: Kerja, Z Project, Pribadi.
 Favorit dipin dari kolom alamat.
+Unduhan masuk folder Unduhan Mac.
