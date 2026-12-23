@@ -47,3 +47,4 @@ Aplikasi tidak resmi, tidak berafiliasi dengan Arc, Apple, atau Meta.
 DMG dibangun otomatis di GitHub Actions tiap push ke main.
 Release DMG terbit sebagai prerelease build-<nomor>.
 Tab tidur: cuma tab aktif yang hidup.
+Ruang kerja: Kerja, Z Project, Pribadi.
