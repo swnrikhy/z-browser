@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Z Browser</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="side-top">
+        <div class="nav-buttons">
+          <button id="back" title="Kembali" aria-label="Kembali">‹</button>
+          <button id="forward" title="Maju" aria-label="Maju">›</button>
+          <button id="reload" title="Muat ulang (Cmd+R)" aria-label="Muat ulang">⟳</button>
+        </div>
+        <button id="hide-sidebar" title="Sembunyikan sidebar" aria-label="Sembunyikan sidebar">◧</button>
+      </div>
+
+      <form id="address-form">
+        <span class="address-icon">⌕</span>
+        <input id="address" type="text" placeholder="Cari atau ketik alamat…" autocomplete="off" spellcheck="false" />
+        <button type="button" id="pin" title="Pin halaman ini ke favorit" aria-label="Pin halaman ini">☆</button>
+      </form>
+
+      <div id="favorites" aria-label="Favorit"></div>
+
+      <div class="section-label">Tab hari ini</div>
+      <nav id="tabs" aria-label="Tab"></nav>
+      <button id="new-tab" class="new-tab"><span>+</span> Tab baru</button>
+
+      <div class="side-bottom">
+        <div class="section-label">Ruang kerja</div>
+        <div id="workspaces"></div>
+        <div class="light-note">Ringan • tab lain tidur, hemat baterai</div>
+      </div>
+    </aside>
+
+    <main id="content">
+      <button id="show-sidebar" title="Tampilkan sidebar" aria-label="Tampilkan sidebar" hidden>◧</button>
+      <section id="home" hidden>
+        <h1>Z Browser</h1>
+        <p class="home-sub">Browser ringan tampilan Arc. Tab yang tidak dibuka tidur, jadi hemat baterai. Tab tidur dimuat ulang dari awal pas dibuka lagi.</p>
+        <h2>Favorit</h2>
+        <div id="home-favorites"></div>
+        <div class="home-history-head">
+          <h2>Riwayat</h2>
+          <button id="clear-history">Hapus riwayat</button>
+        </div>
+        <div id="home-history"></div>
+        <p class="home-note">Tanpa ekstensi Chrome, tanpa sinkron antar perangkat, tanpa split view dulu. Unduhan masuk folder Unduhan Mac.</p>
+      </section>
+    </main>
+  </div>
+  <div id="toast" hidden></div>
+  <script src="main.js"></script>
+</body>
+</html>

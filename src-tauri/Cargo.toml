@@ -1,0 +1,28 @@
+[package]
+name = "z-browser"
+version = "0.1.0"
+description = "Browser ringan tampilan Arc buat Mac, tab tidur, ruang kerja"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "z_browser_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# "unstable" is load-bearing: it enables multiple child webviews in one
+# window (shell sidebar + the one live tab page).
+tauri = { version = "2", features = ["unstable"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

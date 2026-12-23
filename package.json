@@ -1,0 +1,1 @@
+{"description":"Browser ringan tampilan Arc buat Mac, tab tidur, ruang kerja.","devDependencies":{"@tauri-apps/cli":"^2"},"name":"z-browser","private":true,"scripts":{"tauri":"tauri"},"type":"module","version":"0.1.0"}
