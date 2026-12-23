@@ -46,7 +46,7 @@ const PROFILE_BYTES: [u8; 16] = [
     0x7a, 0x62, 0x72, 0x6f, 0x77, 0x73, 0x65, 0x72, 0x2d, 0x70, 0x72, 0x6f, 0x66, 0x69, 0x6c, 0x65,
 ];
 /// Content margin around the floating page card (preview layout).
-const PAGE_MARGIN: f64 = 12.0;
+const PAGE_MARGIN: f64 = 10.0;
 const HISTORY_CAP: usize = 500;
 
 // ------------------------------------------------------------------ model
@@ -289,25 +289,17 @@ fn fit_shell(app: &AppHandle, window: &tauri::window::Window) {
 }
 
 /// Vertical offset between the shell viewport and the native page
-/// coordinate space: on macOS child webviews are positioned from
-/// the top of the whole window frame (titlebar included), the
-/// shell starts below it (Z Deck screenshot lesson; never below
-/// the standard 28px titlebar).
+/// coordinate space. Zero since the overlay titlebar: both span
+/// the whole window frame.
 fn frame_top_offset(window: &tauri::window::Window) -> f64 {
-    #[cfg(target_os = "macos")]
-    {
-        let scale = window.scale_factor().unwrap_or(1.0);
-        if let (Ok(outer), Ok(inner)) = (window.outer_size(), window.inner_size()) {
-            let offset = (outer.height as f64 - inner.height as f64) / scale;
-            return offset.clamp(28.0, 64.0);
-        }
-        28.0
-    }
-    #[cfg(not(target_os = "macos"))]
-    {
-        let _ = window;
-        0.0
-    }
+    // Overlay titlebar (0.1.1 polish): the shell viewport spans the
+    // whole window frame and the traffic lights float on the
+    // sidebar, so native page coordinates and shell coordinates
+    // share one origin — no titlebar offset. (With a classic
+    // titlebar this had to add the 28px titlebar height; keeping
+    // that clamp here would push the page card 28px too low.)
+    let _ = window;
+    0.0
 }
 
 /// Sidebar width; must match styles.css (`width: min(300px, 40vw)`).
@@ -1053,11 +1045,19 @@ pub fn run() {
                 pending_download_name: Mutex::new(None),
             });
 
-            let window = WindowBuilder::new(app, "main")
-                .title("Z Browser")
+            let mut window_builder = WindowBuilder::new(app, "main")
+                .title("Z Browser 2")
                 .inner_size(1400.0, 900.0)
-                .min_inner_size(760.0, 540.0)
-                .build()?;
+                .min_inner_size(820.0, 560.0);
+            // Arc look: traffic lights float on the gradient sidebar
+            // instead of a separate grey titlebar strip above it.
+            #[cfg(target_os = "macos")]
+            {
+                window_builder = window_builder
+                    .title_bar_style(tauri::TitleBarStyle::Overlay)
+                    .hidden_title(true);
+            }
+            let window = window_builder.build()?;
 
             let shell = WebviewBuilder::new("shell", WebviewUrl::App("index.html".into()))
                 .disable_drag_drop_handler();
@@ -1112,18 +1112,18 @@ mod tests {
 
     #[test]
     fn bounds_follow_sidebar_and_margin() {
-        // Sidebar open, macOS titlebar offset: card floats right of
-        // the 300px sidebar with a 12px margin all round.
-        let b = compute_bounds(1400.0, 900.0, true, 28.0);
-        assert_eq!((b.x, b.y, b.width, b.height), (312.0, 40.0, 1076.0, 876.0));
-        assert_eq!(b.y + b.height, 916.0);
+        // Sidebar open, overlay titlebar (offset 0): card floats
+        // right of the 300px sidebar with a 10px margin all round.
+        let b = compute_bounds(1400.0, 900.0, true, 0.0);
+        assert_eq!((b.x, b.y, b.width, b.height), (310.0, 10.0, 1080.0, 880.0));
+        assert_eq!(b.y + b.height, 890.0);
         // Sidebar hidden: card takes (almost) the whole window.
-        let b = compute_bounds(1400.0, 900.0, false, 28.0);
-        assert_eq!((b.x, b.width), (12.0, 1376.0));
+        let b = compute_bounds(1400.0, 900.0, false, 0.0);
+        assert_eq!((b.x, b.width), (10.0, 1380.0));
         // Narrow window: sidebar shrinks (min(300px, 40vw) in CSS).
-        let b = compute_bounds(700.0, 540.0, true, 28.0);
-        assert_eq!(b.x, 292.0);
-        assert_eq!(b.x + b.width, 688.0);
+        let b = compute_bounds(700.0, 540.0, true, 0.0);
+        assert_eq!(b.x, 290.0);
+        assert_eq!(b.x + b.width, 690.0);
     }
 
     #[test]

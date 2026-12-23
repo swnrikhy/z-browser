@@ -9,19 +9,19 @@
 <body>
   <div id="app">
     <aside id="sidebar">
-      <div class="side-top">
+      <div class="side-top" data-tauri-drag-region>
         <div class="nav-buttons">
-          <button id="back" title="Kembali" aria-label="Kembali">‹</button>
-          <button id="forward" title="Maju" aria-label="Maju">›</button>
-          <button id="reload" title="Muat ulang (Cmd+R)" aria-label="Muat ulang">⟳</button>
+          <button id="back" title="Kembali" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6 6.5 6 6.5"/></svg></button>
+          <button id="forward" title="Maju" aria-label="Maju"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5.5 6 6.5-6 6.5"/></svg></button>
+          <button id="reload" title="Muat ulang (Cmd+R)" aria-label="Muat ulang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v5h-5"/></svg></button>
         </div>
-        <button id="hide-sidebar" title="Sembunyikan sidebar" aria-label="Sembunyikan sidebar">◧</button>
+        <button id="hide-sidebar" title="Sembunyikan sidebar" aria-label="Sembunyikan sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></svg></button>
       </div>
 
       <form id="address-form">
-        <span class="address-icon">⌕</span>
+        <span class="address-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.8-3.8"/></svg></span>
         <input id="address" type="text" placeholder="Cari atau ketik alamat…" autocomplete="off" spellcheck="false" />
-        <button type="button" id="pin" title="Pin halaman ini ke favorit" aria-label="Pin halaman ini">☆</button>
+        <button type="button" id="pin" title="Pin halaman ini ke favorit" aria-label="Pin halaman ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 2.3 4.9 5.4.7-4 3.7 1.1 5.3L12 16l-4.8 2.6L8.3 13.3l-4-3.7 5.4-.7z"/></svg></button>
       </form>
 
       <div id="favorites" aria-label="Favorit"></div>
@@ -38,7 +38,8 @@
     </aside>
 
     <main id="content">
-      <button id="show-sidebar" title="Tampilkan sidebar" aria-label="Tampilkan sidebar" hidden>◧</button>
+      <div id="page-frame"></div>
+      <button id="show-sidebar" title="Tampilkan sidebar" aria-label="Tampilkan sidebar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></svg></button>
       <section id="home" hidden>
         <h1>Z Browser</h1>
         <p class="home-sub">Browser ringan tampilan Arc. Tab yang tidak dibuka tidur, jadi hemat baterai. Tab tidur dimuat ulang dari awal pas dibuka lagi.</p>

@@ -9,7 +9,7 @@ sendiri kayak Chrome/Arc, jadi aplikasinya kecil.
 ## Pasang
 
 1. Unduh `Z-Browser-0.1.0-macOS-x64.dmg` dari halaman Releases.
-2. Buka DMG-nya, seret **Z Browser** ke Applications.
+2. Buka DMG-nya, seret **Z Browser** ke Applications, pilih Replace/Ganti — update menimpa versi lama; data dan login tetap.
 3. Klik kanan → Open pertama kali (belum ditandatangani Apple).
    Habis itu buka seperti biasa. Tanpa npm.
 
@@ -25,7 +25,7 @@ Terpisah dari Z Deck dan Gamerz, tidak menimpa apa pun.
   back/forward tab itu ikut hilang). Itu tukarannya biar ringan.
 - **Ruang kerja** — Kerja / Z Project / Pribadi di bawah sidebar,
   tiap ruang punya tabnya sendiri.
-- **Favorit** — grid di atas sidebar; pin halaman aktif pakai ☆ di
+- **Favorit** — grid di atas sidebar; pin halaman aktif pakai bintang di
   kolom alamat, lepas pin pakai × pas kursor di atasnya.
 - **Kolom alamat** — ketik alamat atau kata pencarian, Enter.
 - **Unduhan** — masuk folder Unduhan Mac, file lama tidak ditimpa.

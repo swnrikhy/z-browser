@@ -29,11 +29,23 @@ function badgeColor(text) {
   return BADGE_COLORS[hash % BADGE_COLORS.length];
 }
 
-function badge(text, title) {
+function badge(text, title, url) {
   const el = document.createElement("span");
   el.className = "badge";
   el.style.background = badgeColor(title || text);
   el.textContent = (text || "?").trim().charAt(0).toUpperCase() || "?";
+  // Real site favicon over the letter badge; letter stays as the
+  // fallback when the site has none.
+  try {
+    const origin = new URL(url).origin;
+    if (origin.startsWith("http")) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = `${origin}/favicon.ico`;
+      img.addEventListener("error", () => img.remove());
+      el.appendChild(img);
+    }
+  } catch { /* no URL yet: letter badge only */ }
   return el;
 }
 
@@ -91,22 +103,28 @@ function render(next) {
   const tab = activeTab();
   const onHome = !tab || !tab.url;
 
-  // Address field follows the active tab unless the owner is typing.
+  // Address field shows just the host (like the preview's
+  // "youtube.com"); focusing it reveals the full URL for editing.
   if (document.activeElement !== addressEl) {
-    addressEl.value = tab && tab.url ? tab.url : "";
-    addressEl.placeholder = onHome ? "Cari atau ketik alamat…" : tab.url;
+    addressEl.value = tab && tab.url ? hostOf(tab.url) : "";
+    addressEl.placeholder = "Cari atau ketik alamat…";
   }
   const pinned = tab && tab.url && state.favorites.some((f) => f.url === tab.url);
-  $("pin").textContent = pinned ? "★" : "☆";
   $("pin").classList.toggle("pinned", Boolean(pinned));
 
   // Favorites grid (pinned).
   favoritesEl.replaceChildren();
+  if (!state.favorites.length) {
+    const empty = document.createElement("p");
+    empty.className = "favorites-empty";
+    empty.textContent = "Belum ada favorit. Pin halaman pakai ☆ di kolom alamat.";
+    favoritesEl.appendChild(empty);
+  }
   for (const favorite of state.favorites) {
     const button = document.createElement("button");
     button.className = "favorite";
     button.title = `${favorite.title} — ${favorite.url}`;
-    button.appendChild(badge(favorite.title, favorite.url));
+    button.appendChild(badge(favorite.title, favorite.url, favorite.url));
     const remove = document.createElement("span");
     remove.className = "remove";
     remove.textContent = "×";
@@ -127,17 +145,11 @@ function render(next) {
     const row = document.createElement("button");
     row.className = "tab" + (tab && item.id === tab.id ? " active" : "");
     row.title = item.url || "Tab baru";
-    row.appendChild(badge(item.title || hostOf(item.url), item.url || item.title));
+    row.appendChild(badge(item.title || hostOf(item.url), item.url || item.title, item.url));
     const title = document.createElement("span");
     title.className = "tab-title";
     title.textContent = item.title || hostOf(item.url) || "Tab baru";
     row.appendChild(title);
-    if (!tab || item.id !== tab.id) {
-      const sleep = document.createElement("span");
-      sleep.className = "sleep";
-      sleep.textContent = "tidur";
-      row.appendChild(sleep);
-    }
     const close = document.createElement("span");
     close.className = "close";
     close.textContent = "×";
@@ -172,7 +184,7 @@ function render(next) {
     for (const favorite of state.favorites) {
       const button = document.createElement("button");
       button.className = "home-favorite";
-      button.appendChild(badge(favorite.title, favorite.url));
+      button.appendChild(badge(favorite.title, favorite.url, favorite.url));
       const name = document.createElement("span");
       name.textContent = favorite.title;
       button.appendChild(name);
@@ -217,7 +229,12 @@ $("address-form").addEventListener("submit", (event) => {
   call("navigate", { input });
 });
 
-addressEl.addEventListener("focus", () => addressEl.select());
+addressEl.addEventListener("focus", () => {
+  const tab = activeTab();
+  if (tab && tab.url) addressEl.value = tab.url;
+  addressEl.select();
+});
+addressEl.addEventListener("blur", () => { if (state) render(state); });
 
 $("pin").addEventListener("click", () => call("toggle_favorite"));
 $("new-tab").addEventListener("click", () => call("new_tab"));

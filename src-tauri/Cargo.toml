@@ -1,6 +1,6 @@
 [package]
 name = "z-browser"
-version = "0.1.0"
+version = "0.1.1"
 description = "Browser ringan tampilan Arc buat Mac, tab tidur, ruang kerja"
 edition = "2021"
 license = "MIT"
