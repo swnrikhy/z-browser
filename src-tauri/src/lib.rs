@@ -603,7 +603,8 @@ fn sync_page(app: &AppHandle) -> Result<(), String> {
         .map(|t| t.id.clone());
     let live = {
         let state = app.state::<AppState>();
-        state.live_tab.lock().unwrap().clone()
+        let live = state.live_tab.lock().unwrap().clone();
+        live
     };
     if live != want_live {
         if let Some(page) = app.get_webview(PAGE_LABEL) {
@@ -907,7 +908,8 @@ fn navigate(app: AppHandle, webview: tauri::Webview, input: String) -> Result<St
         Some(tab) => {
             let live_same = {
                 let state = app.state::<AppState>();
-                state.live_tab.lock().unwrap().as_deref() == Some(tab.id.as_str())
+                let same = state.live_tab.lock().unwrap().as_deref() == Some(tab.id.as_str());
+                same
             };
             {
                 let state = app.state::<AppState>();
