@@ -43,3 +43,5 @@ Terpisah dari Z Deck dan Gamerz, tidak menimpa apa pun.
   browser biasa.
 
 Aplikasi tidak resmi, tidak berafiliasi dengan Arc, Apple, atau Meta.
+
+DMG dibangun otomatis di GitHub Actions tiap push ke main.
